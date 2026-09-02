@@ -47,7 +47,7 @@ export default function Itens(language: string) {
                 ,{
                     description:
                         'Empresa que terceriza serviços de programadores que ficam alocados em clientes conforme a demanda. '
-                    , data: '10/2020 - 10/2025'
+                    , data: '10/2020 - 08/2025'
                     , title: 'Rerum Engenharia de Sistemas LTDA'
                     , sub: 'Analista Desenvolvedor Full Stack'
                     , tasks:
@@ -134,7 +134,7 @@ export default function Itens(language: string) {
                 ,{
                     description:
                         'Company that outsources programming services that are allocated to customers according to demand.'
-                    , data: '10/2020 - Currently...'
+                    , data: '10/2020 - 08/2025...'
                     , title: 'Rerum Engenharia de Sistemas LTDA'
                     , sub: 'Web Developer Full Stack'
                     , tasks:
