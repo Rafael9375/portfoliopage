@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Projeto } from './Itens'
 
 interface Props {
@@ -20,6 +21,17 @@ export default function ProjectsLayout({ projetos }: Props) {
                                 loading="lazy"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
+                            />
+                        </div>
+                    )}
+                    {project.image && (
+                        <div className="project-video">
+                            <Image
+                                src={project.image}
+                                alt={project.imageAlt || project.titulo}
+                                width={1280}
+                                height={720}
+                                sizes="(max-width: 640px) 100vw, 500px"
                             />
                         </div>
                     )}

@@ -316,12 +316,18 @@ body {
     margin: 28px 0 4px;
 }
 
-.project-video iframe {
+.project-video iframe,
+.project-video img {
     width: 100%;
     max-width: 500px;
     aspect-ratio: 16 / 9;
     border-radius: 10px;
     border: 0;
+}
+
+.project-video img {
+    height: auto;
+    object-fit: contain;
 }
 
 .project-link {

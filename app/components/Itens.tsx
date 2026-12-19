@@ -16,6 +16,8 @@ export interface Projeto {
     youTube?: string
     github?: string
     githubLabel?: string
+    image?: string
+    imageAlt?: string
 }
 
 interface ConteudoType {
@@ -117,17 +119,19 @@ const conteudos: Record<Language, ConteudoType> = {
         ],
         "projects": [
             {
-                "titulo": "Clone do Netflix",
-                "subtitulo": "React - Next JS - Node - Tailwind",
-                "descricao": "Projeto desenvolvido para fins de estudo, sendo um clone do site Netflix com as principais páginas de navegação.",
-                "youTube": "https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb"
-            },
-            {
                 "titulo": "Payvelion (Arquitetura Back-end)",
                 "subtitulo": "C# - .NET 9 - ASP.NET Core - GitHub Actions",
                 "descricao": "Projeto de estudo em evolução, focado em arquitetura backend: Vertical Slice Architecture, princípios de Clean Architecture e SOLID, API REST com Swagger, testes unitários (xUnit/NSubstitute), ADRs, versionamento semântico e CI/CD com deploy local. Desenvolvimento assistido por IA com Claude Code.",
                 "github": "https://github.com/Rafael9375/Payvelion",
-                "githubLabel": "Ver código no GitHub"
+                "githubLabel": "Ver código no GitHub",
+                "image": "/images/payvelion-cover.webp",
+                "imageAlt": "Payvelion: arquitetura de software, fluxo de CI/CD e tecnologias"
+            },
+            {
+                "titulo": "Clone do Netflix",
+                "subtitulo": "React - Next JS - Node - Tailwind",
+                "descricao": "Projeto desenvolvido para fins de estudo, sendo um clone do site Netflix com as principais páginas de navegação.",
+                "youTube": "https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb"
             }
         ]
     },
@@ -214,17 +218,19 @@ const conteudos: Record<Language, ConteudoType> = {
         ],
         "projects": [
             {
-                "titulo": "Netflix Clone",
-                "subtitulo": "React - Next JS - Node - Tailwind",
-                "descricao": "Project developed for study purposes, being a clone of the Netflix website with the main navigation pages.",
-                "youTube": "https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb"
-            },
-            {
                 "titulo": "Payvelion (Back-end Architecture)",
                 "subtitulo": "C# - .NET 9 - ASP.NET Core - GitHub Actions",
                 "descricao": "Ongoing study project focused on backend architecture: Vertical Slice Architecture, Clean Architecture and SOLID principles, REST API with Swagger, unit tests (xUnit/NSubstitute), ADRs, semantic versioning, and CI/CD with local deployment. AI-assisted development with Claude Code.",
                 "github": "https://github.com/Rafael9375/Payvelion",
-                "githubLabel": "View source on GitHub"
+                "githubLabel": "View source on GitHub",
+                "image": "/images/payvelion-cover.webp",
+                "imageAlt": "Payvelion: software architecture, CI/CD workflow and technologies"
+            },
+            {
+                "titulo": "Netflix Clone",
+                "subtitulo": "React - Next JS - Node - Tailwind",
+                "descricao": "Project developed for study purposes, being a clone of the Netflix website with the main navigation pages.",
+                "youTube": "https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb"
             }
         ]
     }
