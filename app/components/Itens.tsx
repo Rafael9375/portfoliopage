@@ -7,11 +7,13 @@ interface Item {
     techs?: string
 }
 
-interface Projeto {
+export interface Projeto {
     titulo: string,
     subtitulo: string,
     descricao: string,
-    youTube: string
+    youTube?: string,
+    github?: string,
+    githubLabel?: string
 }
 
 interface ConteudoType {
@@ -110,6 +112,13 @@ export default function Itens(language: string) {
             conteudo.Projetos = []
 
             conteudo.Projetos.push(projeto)
+            conteudo.Projetos.push({
+                titulo: 'Payvelion',
+                subtitulo: 'C# - .NET 9 - ASP.NET Core - GitHub Actions',
+                descricao: 'Projeto de estudo em evolução, focado em arquitetura backend: Vertical Slice Architecture, princípios de Clean Architecture e SOLID, API REST com Swagger, testes unitários (xUnit/NSubstitute), ADRs, versionamento semântico e CI/CD com deploy local.',
+                github: 'https://github.com/Rafael9375/Payvelion',
+                githubLabel: 'Ver código no GitHub'
+            })
             
 
             break;
@@ -199,6 +208,13 @@ export default function Itens(language: string) {
             conteudo.Projetos = []
 
             conteudo.Projetos.push(projeto)
+            conteudo.Projetos.push({
+                titulo: 'Payvelion',
+                subtitulo: 'C# - .NET 9 - ASP.NET Core - GitHub Actions',
+                descricao: 'Ongoing study project focused on backend architecture: Vertical Slice Architecture, Clean Architecture and SOLID principles, REST API with Swagger, unit tests (xUnit/NSubstitute), ADRs, semantic versioning, and CI/CD with local deployment.',
+                github: 'https://github.com/Rafael9375/Payvelion',
+                githubLabel: 'View source on GitHub'
+            })
             break;
         }
     }

@@ -1,52 +1,40 @@
-interface Projeto {
-    titulo: string,
-    subtitulo: string,
-    descricao: string,
-    youTube: string
-}
+import type { Projeto } from './Itens'
 
 interface Projetos {
     projetos: Projeto[]
 }
 
-
 export default function ProjectsLayout({projetos}: Projetos) {
-   
     return (
-        
+        <div className='w-full grid justify-items-center gap-6 px-5 pb-16 relative'>
+            {projetos.map((pro) => (
+                <div key={pro.titulo} className='w-full max-w-[700px] rounded-lg bg-[#272831] p-6 md:p-10'>
+                    <h2 className='w-full text-2xl text-white'>{pro.titulo}</h2>
+                    <div className='w-full text-[#26c226] underline'>{pro.subtitulo}</div>
+                    <p className='w-full text-[#b8b8b8] mt-10'>{pro.descricao}</p>
 
-        <div className='h-[700px] w-full  grid justify-items-center relative'>
-            {projetos.map((pro, ind) => (
-                
-                <div key={ind} className='h-[620px] md:w-[700px] rounded-lg justify-items-center bg-[#272831] pt-10 pl-10 pr-10 ml-5 mr-5 '>
+                    {pro.youTube && (
+                        <div className='mt-8 pb-6 flex justify-center'>
+                            <iframe className='w-full max-w-[500px] aspect-video md:h-[315px] rounded-xl'
+                                src={pro.youTube}
+                                title={pro.titulo}
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+                        </div>
+                    )}
 
-                    <div className='w-full text-2xl text-white relative'>{pro.titulo}</div>
-                    <div className='w-full text-[#26c226] relative underline'>{pro.subtitulo}</div>
-                    <div className='w-full text-[#b8b8b8] h-24 relative top-10'>
-                        {pro.descricao}
-                    </div>
-
-                    <div className='md:w-full md:hidden flex justify-center top-14 relative h-[10] w-[10]'>
-                        <iframe className='relative rounded-xl' width="300" height="315" src={pro.youTube} title="YouTube video player"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
-
-                        </iframe>
-                    </div>
-                    <div className='max-[767px]:hidden md:w-full flex justify-center top-5 relative h-[10] w-[10]'>
-                        <iframe className='relative rounded-xl' width="500" height="315" src={pro.youTube} title="YouTube video player"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
-
-                        </iframe>
-                    </div>
-
+                    {pro.github && (
+                        <a className='mt-6 inline-block rounded-md border border-[#26c226] px-4 py-2 text-[#26c226] hover:bg-[#26c226] hover:text-[#272831] transition-colors'
+                            href={pro.github}
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            {pro.githubLabel || 'GitHub'}
+                        </a>
+                    )}
                 </div>
             ))}
-
-
-
         </div>
-
-
-
     )
 }
