@@ -1,225 +1,235 @@
-interface Item {
-    data?: string
-    description?: string
-    title?: string
-    sub?: string
-    tasks?: string[]
-    techs?: string
+export type Language = 'pt' | 'en'
+
+export interface Item {
+    data: string
+    description: string
+    title: string
+    sub: string
+    tasks: string[]
+    techs: string
 }
 
 export interface Projeto {
-    titulo: string,
-    subtitulo: string,
-    descricao: string,
-    youTube?: string,
-    github?: string,
+    titulo: string
+    subtitulo: string
+    descricao: string
+    youTube?: string
+    github?: string
     githubLabel?: string
 }
 
 interface ConteudoType {
-    Apresentacao: {Linha: string}[] ,
-    Esperiencias: Item[],
-    Projetos: Projeto[]
+    profile: string[]
+    headings: {
+        experience: string
+        skills: string
+        projects: string
+        activities: string
+        techs: string
+        languageToggle: string
+    }
+    skills: string[]
+    experience: Item[]
+    projects: Projeto[]
 }
 
-export default function Itens(language: string) {
-    let conteudo= {} as  ConteudoType
-    conteudo.Projetos = []
-    
-    let items = [] as any
-    
-    switch (language) {
-        case "pt": {
-            items = [
-                {
-                    description:
-                        'Empresa que terceriza serviços de programadores que ficam alocados em clientes conforme a demanda. '
-                    , data: '10/2025 - Atual'
-                    , title: 'GFT Brasil Consultoria Informática LTDA'
-                    , sub: 'Analista Desenvolvedor Full Stack'
-                    , tasks:
-                        [
-                            'Desenlvolvedor técnico de novas funcionalidades/features para o sistema, envolvendo alterações no back-end;'
-                            , 'Ajuste de bugs detectados pelo time de operações; '
-                            , 'Participação das dailys para o acompanhamento/posicionamento sobre o andamento da demanda na sprint; '
-                            , 'Controle de versionamento do código fonte através do GitHub/Azure; '
-                        ]
-                    , techs: 'C#; .NET Core; GitHub; Azure; Amazon.'
-                }
-                ,{
-                    description:
-                        'Empresa que terceriza serviços de programadores que ficam alocados em clientes conforme a demanda. '
-                    , data: '10/2020 - 08/2025'
-                    , title: 'Rerum Engenharia de Sistemas LTDA'
-                    , sub: 'Analista Desenvolvedor Full Stack'
-                    , tasks:
-                        [
-                            'Desenlvolvedor técnico de novas funcionalidades/features para o sistema, envolvendo alterações no front-end, no back-end e na base de dados; '
-                            , 'Ajuste de bugs detectados pelo time de operações; '
-                            , 'Participação das dailys para o acompanhamento/posicionamento sobre o andamento da demanda na sprint; '
-                            , 'Controle de versionamento do código fonte através do GitHub/Azure; '
-                            , 'Análise de escopo para o levantamento de esforço (tempo de serviço) para o desenvolvimento de uma demanda determinada'
-                        ]
-                    , techs: 'C#; .NET; SQL Server; GitHub; Azure; Angular; HTML; CSS; Javascript.'
-                }
-                , {
-                    description:
-                        'Empresa que oferece um sistema de gestão voltado para clínicas de medicina ocupacional. '
-                    , data: '03/2019 - 10/2020'
-                    , title: 'MSITT (Medical Solution IT)'
-                    , sub: 'Analista Desenvolvedor Full Stack'
-                    , tasks:
-                        [
-                            'Desenvolvedor técnico de novas funcionalidades/features para o sistema, envolvendo alterações no front-end, no back-end e na base de dados; '
-                            , 'Migração do fonte do sistema legado para uma nova linguagem; '
-                            , 'Controle de versionamento do código fonte através do Azure; '
-                            , "Desenvolvimento de API's que fazem integração com sistemas terceiros."
-                        ]
-                    , techs: 'C#; .NET; SQL Server; Azure; JQuery; HTML; CSS; Javascript; ASP Web; Swagger'
-                }
-                , {
-                    description:
-                        'Portal imobiliário que faz parte do Grupo ZAP, que oferece uma plataforma para corretores e construtoras, auxiliando na divulgação de imóveis usados e lançamentos.'
-                    , data: '05/2015 - 01/2018'
-                    , title: 'VivaReal'
-                    , sub: 'Analista de Suporte'
-                    , tasks:
-                        [
-                            'Análise de inconformidades resultantes da integração entre portais; '
-                            , 'Testes unitários para validar bugs e XMLs que estabelecem as atualizações das integrações; '
-                            , 'Participação de reuniões com o time de Engenheiros para o apontamento das situações críticas do portal, com maior impacto na usabilidade dos usuários; '
-                            , "Levantamento de relatórios extraídos da base, conforme as solicitações por demanda."
-                        ]
-                    , techs: 'SQL Server; XML'
-                }
-            ]
-            conteudo.Esperiencias = items
-            let apresentacao = [
-                { Linha: 'Analista Desenvolvedor Fullstack'}
-                , { Linha: '.NET - Next JS - JavaScript - SQL Server' }
-                , { Linha: 'Buscando por oportunidades freelancer' }
-            ]
-
-            conteudo.Apresentacao = apresentacao
-            
-            let projeto = { 
-                titulo: 'Clone do Netflix'
-                , subtitulo: 'React - Next JS - Node - Tailwind'
-                , descricao: 'Projeto desenvolvido para fins de estudo, sendo um clone do site Netflix com as principais páginas de navegação.'
-                , youTube: 'https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb' 
+const conteudos: Record<Language, ConteudoType> = {
+    "pt": {
+        "profile": [
+            "Engenheiro de Software | Analista de Sistemas",
+            "C# · .NET Core · JavaScript · SQL Server",
+            "Desenvolvimento assistido por IA generativa",
+            "Aberto a novas oportunidades profissionais"
+        ],
+        "headings": {
+            "experience": "Experiência profissional",
+            "skills": "Competências técnicas",
+            "projects": "Projetos",
+            "activities": "Atividades",
+            "techs": "Tecnologias",
+            "languageToggle": "Mudar idioma para inglês"
+        },
+        "skills": [
+            "Arquitetura de software",
+            "Vertical Slice Architecture",
+            "DDD",
+            "SOLID",
+            "APIs REST",
+            "SQL Server",
+            "Testes unitários",
+            "CI/CD",
+            "IA generativa"
+        ],
+        "experience": [
+            {
+                "data": "10/2025 - 12/2026",
+                "title": "GFT Brasil Consultoria Informática LTDA",
+                "sub": "Analista Desenvolvedor Backend",
+                "description": "Consultoria de TI. Atuação no desenvolvimento backend de uma aplicação do setor financeiro, contemplando o gerenciamento de cartões, transações via Pix e configurações de segurança de contas de clientes.",
+                "tasks": [
+                    "Desenvolvimento e manutenção de funcionalidades backend em .NET Core.",
+                    "Aplicação de DDD e Vertical Slice Architecture.",
+                    "Desenvolvimento de serviços BFF e testes unitários.",
+                    "Análise de requisitos, regras de negócio, correção de bugs e documentação técnica.",
+                    "Desenvolvimento assistido por IA generativa."
+                ],
+                "techs": "C#; .NET Core; GitHub; Azure; AWS; GitHub Copilot; IA generativa"
+            },
+            {
+                "data": "10/2020 - 08/2025",
+                "title": "Rerum Engenharia de Sistemas LTDA",
+                "sub": "Analista Desenvolvedor Full Stack",
+                "description": "Consultoria de TI com alocação de profissionais em projetos de clientes.",
+                "tasks": [
+                    "Desenvolvimento e manutenção de funcionalidades full stack, abrangendo frontend, backend e banco de dados.",
+                    "Correção de bugs identificados pelo time de operações.",
+                    "Análise de escopo e estimativa de esforço para novas demandas.",
+                    "Versionamento de código com GitHub e Azure."
+                ],
+                "techs": "C#; .NET; SQL Server; GitHub; Azure; Angular; HTML; CSS; JavaScript"
+            },
+            {
+                "data": "03/2019 - 10/2020",
+                "title": "MSITT (Medical Solution IT)",
+                "sub": "Analista Desenvolvedor Full Stack",
+                "description": "Empresa que oferece um sistema de gestão para clínicas de medicina ocupacional.",
+                "tasks": [
+                    "Desenvolvimento de funcionalidades full stack, abrangendo frontend, backend e banco de dados.",
+                    "Migração de código de sistemas legados para uma nova linguagem.",
+                    "Desenvolvimento de APIs para integração com sistemas de terceiros.",
+                    "Versionamento de código com Azure."
+                ],
+                "techs": "C#; .NET; SQL Server; Azure; jQuery; HTML; CSS; JavaScript; ASP Web; Swagger"
+            },
+            {
+                "data": "05/2015 - 01/2018",
+                "title": "VivaReal",
+                "sub": "Analista de Suporte",
+                "description": "Portal imobiliário do Grupo ZAP que oferece uma plataforma de divulgação de imóveis para corretores e construtoras.",
+                "tasks": [
+                    "Análise de inconsistências nas integrações entre portais.",
+                    "Testes unitários para validação de correções de bugs e XMLs de integração.",
+                    "Colaboração com engenheiros na identificação de situações críticas de usabilidade.",
+                    "Levantamento de relatórios extraídos da base de dados conforme as demandas."
+                ],
+                "techs": "SQL Server; XML"
             }
-
-            conteudo.Projetos = []
-
-            conteudo.Projetos.push(projeto)
-            conteudo.Projetos.push({
-                titulo: 'Payvelion (Arquitetura Back-end)',
-                subtitulo: 'C# - .NET 9 - ASP.NET Core - GitHub Actions',
-                descricao: 'Projeto de estudo em evolução, focado em arquitetura backend: Vertical Slice Architecture, princípios de Clean Architecture e SOLID, API REST com Swagger, testes unitários (xUnit/NSubstitute), ADRs, versionamento semântico e CI/CD com deploy local.',
-                github: 'https://github.com/Rafael9375/Payvelion',
-                githubLabel: 'Ver código no GitHub'
-            })
-            
-
-            break;
-        }
-        case "en": {
-            items = [
-                {
-                    description:
-                        'Company that outsources programming services, allocating developers to client projects according to demand.'
-                    , data: '10/2025 - Currently'
-                    , title: 'GFT Brasil Consultoria Informática LTDA'
-                    , sub: 'Full Stack Web Developer'
-                    , tasks:
-                        [
-                            'Technical development of new system features, involving back-end changes;'
-                            , 'Bug fixes identified by the operations team;'
-                            , 'Participation in daily sessions to track and communicate sprint progress;'
-                            , 'Source code versioning control using GitHub/Azure;'
-                        ]
-                    , techs: 'C#; .NET Core; GitHub; Azure; AWS.'
-                }
-                ,{
-                    description:
-                        'Company that outsources programming services that are allocated to customers according to demand.'
-                    , data: '10/2020 - 08/2025...'
-                    , title: 'Rerum Engenharia de Sistemas LTDA'
-                    , sub: 'Web Developer Full Stack'
-                    , tasks:
-                        [
-                            'Technical developer of new features for the system, involving changes to the front-end, back-end and database;'
-                            , 'Bug fixes detected by the operations team;'
-                            , 'Participation in daily sessions to monitor/position the progress of demand in the sprint;'
-                            , 'Source code versioning control through GitHub/Azure;'
-                            , 'Scope analysis for surveying effort (service time) to develop a specific demand'
-                        ]
-                    , techs: 'C#; .NET; SQL Server; GitHub; Azure; Angular; HTML; CSS; Javascript.'
-                }
-                , {
-                    description:
-                        'Company that offers a management system aimed at occupational medicine clinics.'
-                    , data: '03/2019 - 10/2020'
-                    , title: 'MSITT (Medical Solution IT)'
-                    , sub: 'Web Developer Full Stack'
-                    , tasks:
-                        [
-                            'Technical developer of new features for the system, involving changes to the front-end, back-end and database;'
-                            , 'Migration of the legacy system source to a new language;'
-                            , 'Source code versioning control through GitHub/Azure;'
-                            , "Development of APIs that integrate with third-party systems."
-                        ]
-                    , techs: 'C#; .NET; SQL Server; Azure; JQuery; HTML; CSS; Javascript; ASP Web; Swagger'
-                }
-                , {
-                    description:
-                        'Real estate portal part of the Grupo ZAP, which offers a platform for brokers and construction companies, helping to promote used properties and launches.'
-                    , data: '05/2015 - 01/2018'
-                    , title: 'VivaReal'
-                    , sub: 'Support analyst'
-                    , tasks:
-                        [
-                            'Analysis of non-conformities arising from integration between portals;'
-                            , 'Unit tests to validate bugs and XMLs that establish integration updates;'
-                            , 'Participation in meetings with the team of Engineers to highlight critical situations in the portal, with a greater impact on user usability;'
-                            , "Collection of reports extracted from the database, according to on-demand requests."
-                        ]
-                    , techs: 'SQL Server; XML'
-                }
-            ]
-            conteudo.Esperiencias = items
-            
-
-            let apresentacao = [
-                { Linha: 'Web Developer Fullstack'}
-                , { Linha: '.NET - Next JS - JavaScript - SQL Server' }
-                , { Linha: 'Looking for freelance opportunities' }
-            ]
-
-            conteudo.Apresentacao = apresentacao
-
-            let projeto = { 
-                titulo: 'Netflix Clone'
-                , subtitulo: 'React - Next JS - Node - Tailwind'
-                , descricao: 'Project developed for study purposes, being a clone of the Netflix website with the main navigation pages.' 
-                , youTube: 'https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb' 
+        ],
+        "projects": [
+            {
+                "titulo": "Clone do Netflix",
+                "subtitulo": "React - Next JS - Node - Tailwind",
+                "descricao": "Projeto desenvolvido para fins de estudo, sendo um clone do site Netflix com as principais páginas de navegação.",
+                "youTube": "https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb"
+            },
+            {
+                "titulo": "Payvelion (Arquitetura Back-end)",
+                "subtitulo": "C# - .NET 9 - ASP.NET Core - GitHub Actions",
+                "descricao": "Projeto de estudo em evolução, focado em arquitetura backend: Vertical Slice Architecture, princípios de Clean Architecture e SOLID, API REST com Swagger, testes unitários (xUnit/NSubstitute), ADRs, versionamento semântico e CI/CD com deploy local. Desenvolvimento assistido por IA com Claude Code.",
+                "github": "https://github.com/Rafael9375/Payvelion",
+                "githubLabel": "Ver código no GitHub"
             }
-
-            conteudo.Projetos = []
-
-            conteudo.Projetos.push(projeto)
-            conteudo.Projetos.push({
-                titulo: 'Payvelion (Back-end Architecture)',
-                subtitulo: 'C# - .NET 9 - ASP.NET Core - GitHub Actions',
-                descricao: 'Ongoing study project focused on backend architecture: Vertical Slice Architecture, Clean Architecture and SOLID principles, REST API with Swagger, unit tests (xUnit/NSubstitute), ADRs, semantic versioning, and CI/CD with local deployment.',
-                github: 'https://github.com/Rafael9375/Payvelion',
-                githubLabel: 'View source on GitHub'
-            })
-            break;
-        }
+        ]
+    },
+    "en": {
+        "profile": [
+            "Software Engineer | Systems Analyst",
+            "C# · .NET Core · JavaScript · SQL Server",
+            "Generative AI-assisted software development",
+            "Open to new professional opportunities"
+        ],
+        "headings": {
+            "experience": "Professional experience",
+            "skills": "Technical skills",
+            "projects": "Projects",
+            "activities": "Responsibilities",
+            "techs": "Technologies",
+            "languageToggle": "Switch language to Portuguese"
+        },
+        "skills": [
+            "Software architecture",
+            "Vertical Slice Architecture",
+            "DDD",
+            "SOLID",
+            "REST APIs",
+            "SQL Server",
+            "Unit testing",
+            "CI/CD",
+            "Generative AI"
+        ],
+        "experience": [
+            {
+                "data": "10/2025 - 12/2026",
+                "title": "GFT Brasil Consultoria Informática LTDA",
+                "sub": "Backend Developer / Systems Analyst",
+                "description": "IT consulting. Contributed to the backend development of a financial-sector application covering card management, Pix transactions and customer account security settings.",
+                "tasks": [
+                    "Development and maintenance of backend features in .NET Core.",
+                    "Application of DDD and Vertical Slice Architecture.",
+                    "Development of BFF services and unit tests.",
+                    "Requirements and business rule analysis, bug fixes and technical documentation.",
+                    "Generative AI-assisted software development."
+                ],
+                "techs": "C#; .NET Core; GitHub; Azure; AWS; GitHub Copilot; Generative AI"
+            },
+            {
+                "data": "10/2020 - 08/2025",
+                "title": "Rerum Engenharia de Sistemas LTDA",
+                "sub": "Full Stack Developer / Systems Analyst",
+                "description": "IT consulting company that assigns professionals to client projects.",
+                "tasks": [
+                    "Development and maintenance of full stack features across frontend, backend and database.",
+                    "Bug fixes based on issues identified by the operations team.",
+                    "Scope analysis and effort estimation for new requests.",
+                    "Source code versioning with GitHub and Azure."
+                ],
+                "techs": "C#; .NET; SQL Server; GitHub; Azure; Angular; HTML; CSS; JavaScript"
+            },
+            {
+                "data": "03/2019 - 10/2020",
+                "title": "MSITT (Medical Solution IT)",
+                "sub": "Full Stack Developer / Systems Analyst",
+                "description": "Company offering a management system for occupational medicine clinics.",
+                "tasks": [
+                    "Development of full stack features across frontend, backend and database.",
+                    "Migration of legacy system code to a new programming language.",
+                    "API development for integration with third-party systems.",
+                    "Source code versioning with Azure."
+                ],
+                "techs": "C#; .NET; SQL Server; Azure; jQuery; HTML; CSS; JavaScript; ASP Web; Swagger"
+            },
+            {
+                "data": "05/2015 - 01/2018",
+                "title": "VivaReal",
+                "sub": "Support Analyst",
+                "description": "Real estate portal within Grupo ZAP, providing a platform for brokers and construction companies to advertise properties.",
+                "tasks": [
+                    "Analysis of inconsistencies in integrations between portals.",
+                    "Unit tests to validate bug fixes and XML integration updates.",
+                    "Collaboration with engineers to identify critical usability issues.",
+                    "Database reporting according to business requests."
+                ],
+                "techs": "SQL Server; XML"
+            }
+        ],
+        "projects": [
+            {
+                "titulo": "Netflix Clone",
+                "subtitulo": "React - Next JS - Node - Tailwind",
+                "descricao": "Project developed for study purposes, being a clone of the Netflix website with the main navigation pages.",
+                "youTube": "https://www.youtube.com/embed/mfD01qS9TRc?si=ByKCEiTXuhBvopDb"
+            },
+            {
+                "titulo": "Payvelion (Back-end Architecture)",
+                "subtitulo": "C# - .NET 9 - ASP.NET Core - GitHub Actions",
+                "descricao": "Ongoing study project focused on backend architecture: Vertical Slice Architecture, Clean Architecture and SOLID principles, REST API with Swagger, unit tests (xUnit/NSubstitute), ADRs, semantic versioning, and CI/CD with local deployment. AI-assisted development with Claude Code.",
+                "github": "https://github.com/Rafael9375/Payvelion",
+                "githubLabel": "View source on GitHub"
+            }
+        ]
     }
+}
 
-
-    return conteudo
-
+export default function Itens(language: Language): ConteudoType {
+    return conteudos[language]
 }

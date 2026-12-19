@@ -1,3 +1,457 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    color-scheme: dark;
+    --background: #282a34;
+    --card: #1e2029;
+    --date-background: #151720;
+    --border: #323540;
+    --text: #c5c7ce;
+    --heading: #f5f6f9;
+    --muted: #a7aab5;
+    --accent: #54df65;
+    --date-color: #8aff50;
+    --timeline: #3c7350;
+    --card-gap: 20px;
+}
+
+html, body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+}
+
+body {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.portfolio {
+    min-height: 100vh;
+    padding: 32px 0 64px;
+}
+
+.content-width {
+    width: min(820px, calc(100% - 64px));
+    margin-inline: auto;
+}
+
+.language-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--heading);
+    font-size: 14px;
+}
+
+.language-switch {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--date-background);
+    cursor: pointer;
+}
+
+.language-switch span {
+    display: block;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: #35dc6d;
+    transition: transform .2s ease;
+}
+
+.language-switch.is-english span {
+    transform: translateX(16px);
+}
+
+.hero {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-top: 38px;
+    margin-bottom: 34px;
+    padding: 30px 34px;
+}
+
+.profile-photo {
+    flex: 0 0 auto;
+    width: 148px;
+    height: 148px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--border);
+}
+
+.hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+    color: var(--heading);
+    font-size: clamp(2.05rem, 3.3vw, 2.7rem);
+    line-height: 1.16;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+}
+
+.professional-title {
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.profile-stack, .profile-ai, .availability {
+    margin-top: 3px;
+    line-height: 1.6;
+}
+
+.availability {
+    color: var(--muted);
+}
+
+.social-links {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    margin-top: 17px;
+}
+
+.social-links a {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    opacity: .78;
+    transition: opacity .2s ease;
+}
+
+.social-links a:hover {
+    opacity: 1;
+}
+
+.social-links img {
+    height: 28px;
+    width: 28px;
+    object-fit: contain;
+}
+
+.portfolio-section + .portfolio-section {
+    margin-top: 34px;
+}
+
+.section-title {
+    margin: 0 0 18px;
+    color: var(--heading);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+}
+
+.timeline, .project-list {
+    display: grid;
+    gap: var(--card-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.timeline-item, .project-card, .skills-card {
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 23px 26px 24px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 35px;
+    bottom: calc(-1 * var(--card-gap) - 35px);
+    left: -29px;
+    width: 1px;
+    background: var(--timeline);
+    pointer-events: none;
+}
+
+.timeline-dot {
+    position: absolute;
+    z-index: 1;
+    top: 29px;
+    left: -34px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #65ef71;
+    box-shadow: 0 0 0 4px #283c32;
+}
+
+.experience-date {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border: 1px solid #343c37;
+    border-radius: 7px;
+    background: var(--date-background);
+    color: var(--date-color);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.experience-title, .project-title {
+    color: var(--heading);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.012em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.experience-role, .project-stack {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.experience-description {
+    margin-top: 10px;
+}
+
+.activities-label {
+    color: var(--heading);
+    margin: 14px 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.experience-tasks {
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+.experience-tasks li {
+    margin: 3px 0;
+}
+
+.experience-tasks li::marker {
+    color: #779c80;
+}
+
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.technologies-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tech-list, .skills-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+}
+
+.tech-list {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.tech-chip {
+    padding: 4px 9px;
+    border: 1px solid #383b47;
+    border-radius: 5px;
+    background: #252832;
+    color: #d1d4dc;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 500;
+}
+
+.skills-card {
+    gap: 8px;
+}
+
+.skills-card .tech-chip {
+    font-size: 14px;
+    padding: 6px 10px;
+}
+
+.project-title {
+    font-size: 21px;
+}
+
+.project-description {
+    margin-top: 18px;
+}
+
+.project-video {
+    display: flex;
+    justify-content: center;
+    margin: 28px 0 4px;
+}
+
+.project-video iframe {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    border: 0;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color .2s, color .2s;
+}
+
+.project-link:hover {
+    background: var(--accent);
+    color: var(--card);
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--date-color);
+    outline-offset: 4px;
+}
+
+@media (min-width: 1280px) {
+    .experience-date {
+        position: absolute;
+        top: 19px;
+        right: calc(100% + 47px);
+        width: 171px;
+        margin: 0;
+        text-align: center;
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1279px) {
+    .portfolio-section {
+        width: min(820px, calc(100% - 88px));
+    }
+}
+
+@media (max-width: 700px) {
+    .portfolio {
+        padding-top: 24px;
+        padding-bottom: 36px;
+    }
+
+    .hero {
+        flex-direction: column;
+        gap: 18px;
+        width: calc(100% - 36px);
+        margin-top: 30px;
+        margin-bottom: 26px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    .profile-photo {
+        width: 122px;
+        height: 122px;
+    }
+
+    .hero-info {
+        width: 100%;
+        padding: 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .professional-title {
+        font-size: 16px;
+    }
+
+    .profile-stack, .profile-ai, .availability {
+        font-size: 14px;
+    }
+
+    .portfolio-section {
+        width: auto;
+        margin-left: 44px;
+        margin-right: 16px;
+    }
+
+    .section-title {
+        font-size: 19px;
+        margin-bottom: 14px;
+    }
+
+    .timeline-item, .project-card, .skills-card {
+        padding: 18px;
+    }
+
+    .timeline-item:not(:last-child)::before {
+        left: -21px;
+        top: 31px;
+        bottom: calc(-1 * var(--card-gap) - 31px);
+    }
+
+    .timeline-dot {
+        top: 25px;
+        left: -26px;
+    }
+
+    .experience-title {
+        font-size: 17px;
+    }
+
+    .experience-description, .experience-tasks, .project-description {
+        font-size: 15px;
+    }
+
+    .technologies {
+        align-items: flex-start;
+    }
+
+    .tech-list {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .language-switch span, .social-links a, .project-link {
+        transition: none;
+    }
+}

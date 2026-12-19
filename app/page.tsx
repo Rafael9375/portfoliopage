@@ -1,116 +1,78 @@
 'use client'
 
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import perfil from '../public/images/perfil.jpg'
 import emailIcon from '../public/images/emailIcon.png'
 import gitHubIcon from '../public/images/gitHubIcon.png'
 import linkedinIcon from '../public/images/linkedinIcon.png'
-import TimeLine from '../app/components/TimeLine'
-import Link from 'next/link';
-import Itens from './components/Itens';
-import ProjectsLayout from './components/Projects';
-
-interface Apresentacoes{
-  Linha: string
-}
-
-interface Projeto {
-  titulo: string,
-  subtitulo: string,
-  descricao: string,
-  youTube: string
-}
-
-interface ConteudoType {
-  Apresentacao: {Linha: string}[] ,
-  Esperiencias: {
-      description: string,
-      title: string,
-      sub: string,
-      tasks: string[],
-      techs: string
-  },
-  Projetos: {
-      titulo: string,
-      subtitulo: string,
-      descricao: string
-  }[]
-}
+import TimeLine from './components/TimeLine'
+import Itens, { type Language } from './components/Itens'
+import ProjectsLayout from './components/Projects'
 
 export default function Home() {
+    const [language, setLanguage] = useState<Language>('pt')
+    const content = Itens(language)
 
-  const [idiomaEscolhido, idiomaEscolhidoSetState] = useState('pt')
-  const [conteudo, conteudoSetState] = useState(Itens(idiomaEscolhido))
-  const [estilo, estiliSetState] = useState('bg-green-500 left-1')
-  
+    useEffect(() => {
+        document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
+    }, [language])
 
-  // useLayoutEffect(() => {
-  //   //conteudoSetState(Itens(idiomaEscolhido))
-  //   console.log('teste useEffectLayout', conteudo)
-  // }, [])
-
-
-
-  useEffect(() => {
-    
-
-  }, [conteudo])
-
-  const mudandoIdioma = (id: string) => {
-    
-    conteudoSetState(Itens(id))
-    idiomaEscolhidoSetState(id)
-    
-  }
-
-
-
-
-
-  return (
-    <div className='bg-[#333541] h-full main-container'>
-      
-      <div className='justify-center items-center flex top-10 mb-5 relative text-white'>
-        <div>PT</div>
-        <div className='bg-[#272831]  text-black rounded-full text-center hover:cursor-pointer h-5 w-10 ml-2 mr-2' onClick={() => {mudandoIdioma(idiomaEscolhido == 'pt'?'en':'pt')}}>
-          <div className={`text-black transition-all duration-250 rounded-full text-center hover:cursor-pointer h-4 w-4 top-[2px] relative ${idiomaEscolhido == 'pt'?'left-1 bg-green-500':'left-5 bg-red-500'}`}></div>
-        </div>
-        <div>EN</div>
-      </div>
-
-
-      <div className='md:flex justify-center items-center pt-10 md:pt-40 w-full '>
-        <div className=' grid justify-items-center'><Image className=' justify-center items-center rounded-full h-72 w-72 md:h-52 md:w-52' src={perfil} alt={''}></Image></div>
-        <div className='rounded-lg h-[350px] md:h-[300px] p-6 bg-[#272831] m-5'>
-          <div className='text-white md:text-6xl text-2xl  text-center'>Rafael de Paula</div>
-          <div className='text-[#b8b8b8] text-lg top-5 relative'>
-            {(conteudo.Apresentacao as Apresentacoes[]).map((ap, _index) => 
-              (<div key={_index}>{ap.Linha}</div>)
-            )}
-            <div className='relative top-8 flex justify-center'>
-              <div className='w-12 h-12 ml-2 mr-2 opacity-65 hover:opacity-100 duration-200 hover:cursor-pointer'>
-                <Link href={'https://www.linkedin.com/in/rafael-de-paula-59666513a/'}><Image src={linkedinIcon} alt=''></Image></Link>
-              </div>
-              <div className='w-12 h-12 ml-2 mr-2 opacity-65 hover:opacity-100 duration-200 hover:cursor-pointer relative top-1'>
-                <Link href={'https://github.com/Rafael9375'}><Image src={gitHubIcon} alt=''></Image></Link>
-              </div>
-              <div className='w-12 h-12 ml-2 mr-2 opacity-65 hover:opacity-100 duration-200 hover:cursor-pointer relative top-3'>
-                <Link href={'mailto: rafael.anexo@gmail.com'}><Image src={emailIcon} alt=''></Image></Link>
-              </div>
+    return (
+        <main className="portfolio">
+            <div className="language-control">
+                <span>PT</span>
+                <button
+                    type="button"
+                    role="switch"
+                    aria-checked={language === 'en'}
+                    aria-label={content.headings.languageToggle}
+                    className={`language-switch ${language === 'en' ? 'is-english' : ''}`}
+                    onClick={() => setLanguage(language === 'pt' ? 'en' : 'pt')}
+                >
+                    <span />
+                </button>
+                <span>EN</span>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <div className='w-full grid justify-items-center relative'>
-        <TimeLine item={conteudo.Esperiencias} />
-      </div>
+            <header className="hero content-width">
+                <Image className="profile-photo" src={perfil} alt="Rafael de Paula" priority sizes="148px" />
+                <div className="hero-info">
+                    <h1>Rafael de Paula</h1>
+                    <p className="professional-title">{content.profile[0]}</p>
+                    <p className="profile-stack">{content.profile[1]}</p>
+                    <p className="profile-ai">{content.profile[2]}</p>
+                    <p className="availability">{content.profile[3]}</p>
+                    <nav className="social-links" aria-label={language === 'pt' ? 'Contato e redes profissionais' : 'Contact and professional networks'}>
+                        <a href="https://www.linkedin.com/in/rafael-de-paula-59666513a/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                            <Image src={linkedinIcon} alt="" width={28} height={28} />
+                        </a>
+                        <a href="https://github.com/Rafael9375" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                            <Image src={gitHubIcon} alt="" width={28} height={28} />
+                        </a>
+                        <a href="mailto:rafael.anexo@gmail.com" aria-label={language === 'pt' ? 'Enviar e-mail' : 'Send email'}>
+                            <Image src={emailIcon} alt="" width={28} height={28} />
+                        </a>
+                    </nav>
+                </div>
+            </header>
 
-      <ProjectsLayout projetos={conteudo.Projetos} />
+            <section className="content-width portfolio-section" aria-labelledby="experience-heading">
+                <h2 className="section-title" id="experience-heading">{content.headings.experience}</h2>
+                <TimeLine items={content.experience} activitiesLabel={content.headings.activities} techsLabel={content.headings.techs} />
+            </section>
 
-      <div className='h-10 relative'></div>
+            <section className="content-width portfolio-section" aria-labelledby="skills-heading">
+                <h2 className="section-title" id="skills-heading">{content.headings.skills}</h2>
+                <ul className="skills-card" aria-label={content.headings.skills}>
+                    {content.skills.map(skill => <li className="tech-chip" key={skill}>{skill}</li>)}
+                </ul>
+            </section>
 
-    </div>
-  )
+            <section className="content-width portfolio-section" aria-labelledby="projects-heading">
+                <h2 className="section-title" id="projects-heading">{content.headings.projects}</h2>
+                <ProjectsLayout projetos={content.projects} />
+            </section>
+        </main>
+    )
 }
